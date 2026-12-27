@@ -1,0 +1,17 @@
+# Optional override: enables the Docker remediation socket mount.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.docker.yaml \
+#     --env-file .env.production --profile app up -d --build
+#
+# WARNING: /var/run/docker.sock is effectively host-root. This mounts it
+# into the BACKEND ONLY (never the frontend), and real execution still
+# requires DOCKER_REMEDIATION_ENABLED=true, a valid server-side target
+# mapping, a signing key, an enabled real-mode policy, approval, and the
+# global kill switch OFF. Prefer a restricted Docker API proxy exposing
+# only inspect+restart for mapped containers in real production.
+services:
+  backend:
+    environment:
+      DOCKER_REMEDIATION_ENABLED: "${DOCKER_REMEDIATION_ENABLED:-false}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock

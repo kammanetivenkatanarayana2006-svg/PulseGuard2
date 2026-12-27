@@ -1,0 +1,38 @@
+# Keep secrets and local environment variants out of the Docker build context.
+# Production configuration is injected via environment variables at runtime.
+**/.env
+**/.env.*
+**/.env.backup*
+
+# Python caches, virtualenvs, and test/build artifacts.
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.venv/
+**/venv/
+**/.coverage
+**/.coverage.*
+**/htmlcov/
+
+# Local runtime data and logs.
+**/logs/
+**/*.log
+**/*.sqlite*
+**/*.db
+
+# Version control, editors, and OS metadata.
+**/.git/
+**/.gitignore
+**/.vscode/
+**/.idea/
+**/*.swp
+**/*.swo
+**/.DS_Store
+**/Thumbs.db
+
+# Documentation and tests are not needed to run the API image.
+tests/
+docs/

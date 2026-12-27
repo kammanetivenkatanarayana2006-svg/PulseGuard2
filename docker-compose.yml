@@ -1,0 +1,61 @@
+# PulseGuard production topology (single-instance by design).
+#
+#   docker compose --env-file .env.production --profile app up -d --build
+#
+# Secrets come from .env.production (see .env.production.example) and are
+# never baked into images. MongoDB is external (Atlas) and is NOT exposed
+# here. The frontend never receives the Docker socket.
+#
+# Docker remediation is OFF unless you explicitly include the override:
+#   docker compose -f docker-compose.yml -f docker-compose.docker.yaml \
+#     --env-file .env.production --profile app up -d --build
+# That override mounts the host daemon socket into the BACKEND ONLY.
+# Socket access is effectively host-root: read docs/DEPLOYMENT.md §Docker
+# before enabling it, and prefer a restricted Docker API proxy in real
+# production deployments.
+
+services:
+  backend:
+    build: ./backend
+    image: pulseguard-backend:local
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      SINGLE_INSTANCE_ATTESTED: "true"
+      REMEDIATION_KILL_SWITCH: "${REMEDIATION_KILL_SWITCH:-true}"
+      DOCKER_REMEDIATION_ENABLED: "${DOCKER_REMEDIATION_ENABLED:-false}"
+      MONGODB_URI: "${MONGODB_URI:?MONGODB_URI is required}"
+      MONGODB_DATABASE: "${MONGODB_DATABASE:-pulseguard}"
+      JWT_SECRET: "${JWT_SECRET:?JWT_SECRET is required (>=32 chars)}"
+      SECRET_ENCRYPTION_KEYS: "${SECRET_ENCRYPTION_KEYS:?SECRET_ENCRYPTION_KEYS is required}"
+      REMEDIATION_SIGNING_KEY: "${REMEDIATION_SIGNING_KEY:-}"
+      REMEDIATION_SIGNING_KEYS: "${REMEDIATION_SIGNING_KEYS:-}"
+      DOCKER_SOCKET_PATH: /var/run/docker.sock
+      DOCKER_REMEDIATION_TARGETS: "${DOCKER_REMEDIATION_TARGETS:-}"
+      CORS_ALLOW_ORIGINS: "${CORS_ALLOW_ORIGINS:?CORS_ALLOW_ORIGINS is required}"
+      TRUSTED_HOSTS: "${TRUSTED_HOSTS:-}"
+      TRUSTED_PROXY_CIDRS: "${TRUSTED_PROXY_CIDRS:-}"
+      SYSTEM_SMTP_HOST: "${SYSTEM_SMTP_HOST:-}"
+      SYSTEM_SMTP_PORT: "${SYSTEM_SMTP_PORT:-587}"
+      SYSTEM_SMTP_USERNAME: "${SYSTEM_SMTP_USERNAME:-}"
+      SYSTEM_SMTP_PASSWORD: "${SYSTEM_SMTP_PASSWORD:-}"
+      SYSTEM_SMTP_FROM: "${SYSTEM_SMTP_FROM:-}"
+      SYSTEM_SMTP_USE_TLS: "${SYSTEM_SMTP_USE_TLS:-true}"
+    ports:
+      - "127.0.0.1:8000:8000"
+    profiles: ["app"]
+    volumes:
+      - ./backend/logs:/app/logs:ro
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: "${VITE_API_BASE_URL:?VITE_API_BASE_URL is required for production builds}"
+    image: pulseguard-frontend:local
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_BIND:-127.0.0.1:8080}:80"
+    profiles: ["app"]

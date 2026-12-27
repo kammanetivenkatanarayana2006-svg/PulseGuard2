@@ -1,0 +1,4 @@
+# Standalone agent only. The backend never imports psutil.
+# Verified: psutil 6.1.0 installs and runs on CPython 3.11 (win32);
+# 6.x supports CPython 3.6+ across Windows/macOS/Linux.
+psutil==6.1.0
