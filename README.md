@@ -27,43 +27,43 @@ production captures.
 
 ### Dashboard
 
-![PulseGuard dashboard](https://raw.githubusercontent.com/kammanetivenarayana2006-svg/PulseGuard/main/docs/screenshots/github-showcase/02-dashboard.png)
+![PulseGuard dashboard](https://raw.githubusercontent.com/kammanetivenkatanarayana2006-svg/PulseGuard2/main/docs/screenshots/github-showcase/02-dashboard.png)
 
 ### Login
 
-![PulseGuard login page](https://raw.githubusercontent.com/kammanetivenarayana2006-svg/PulseGuard/main/docs/screenshots/github-showcase/01-login.png)
+![PulseGuard login page](https://raw.githubusercontent.com/kammanetivenkatanarayana2006-svg/PulseGuard2/main/docs/screenshots/github-showcase/01-login.png)
 
 ### Monitors
 
-![Monitor list](https://raw.githubusercontent.com/kammanetivenarayana2006-svg/PulseGuard/main/docs/screenshots/github-showcase/03-monitors.png)
+![Monitor list](https://raw.githubusercontent.com/kammanetivenkatanarayana2006-svg/PulseGuard2/main/docs/screenshots/github-showcase/03-monitors.png)
 
 ### Monitor details and analytics
 
-![Monitor details and analytics](https://raw.githubusercontent.com/kammanetivenarayana2006-svg/PulseGuard/main/docs/screenshots/github-showcase/04-monitor-details-analytics.png)
+![Monitor details and analytics](https://raw.githubusercontent.com/kammanetivenkatanarayana2006-svg/PulseGuard2/main/docs/screenshots/github-showcase/04-monitor-details-analytics.png)
 
 ### Incidents
 
-![Incident management](https://raw.githubusercontent.com/kammanetivenarayana2006-svg/PulseGuard/main/docs/screenshots/github-showcase/05-incidents.png)
+![Incident management](https://raw.githubusercontent.com/kammanetivenkatanarayana2006-svg/PulseGuard2/main/docs/screenshots/github-showcase/05-incidents.png)
 
 ### AIOps
 
-![AIOps overview](https://raw.githubusercontent.com/kammanetivenarayana2006-svg/PulseGuard/main/docs/screenshots/github-showcase/06-aiops.png)
+![AIOps overview](https://raw.githubusercontent.com/kammanetivenkatanarayana2006-svg/PulseGuard2/main/docs/screenshots/github-showcase/06-aiops.png)
 
 ### Remediation
 
-![Remediation control panel](https://raw.githubusercontent.com/kammanetivenarayana2006-svg/PulseGuard/main/docs/screenshots/github-showcase/07-remediation.png)
+![Remediation control panel](https://raw.githubusercontent.com/kammanetivenkatanarayana2006-svg/PulseGuard2/main/docs/screenshots/github-showcase/07-remediation.png)
 
 ### Notification settings
 
-![Notification settings](https://raw.githubusercontent.com/kammanetivenarayana2006-svg/PulseGuard/main/docs/screenshots/github-showcase/08-notification-settings.png)
+![Notification settings](https://raw.githubusercontent.com/kammanetivenkatanarayana2006-svg/PulseGuard2/main/docs/screenshots/github-showcase/08-notification-settings.png)
 
 ### Public status page
 
-![Public status page](https://raw.githubusercontent.com/kammanetivenarayana2006-svg/PulseGuard/main/docs/screenshots/github-showcase/09-public-status-page.png)
+![Public status page](https://raw.githubusercontent.com/kammanetivenkatanarayana2006-svg/PulseGuard2/main/docs/screenshots/github-showcase/09-public-status-page.png)
 
 ### Mobile dashboard (390px)
 
-![Mobile dashboard](https://raw.githubusercontent.com/kammanetivenarayana2006-svg/PulseGuard/main/docs/screenshots/github-showcase/10-mobile-dashboard.png)
+![Mobile dashboard](https://raw.githubusercontent.com/kammanetivenkatanarayana2006-svg/PulseGuard2/main/docs/screenshots/github-showcase/10-mobile-dashboard.png)
 
 Responsive layout was checked at 1440px, 1280px, 1024px, 768px, 390px,
 and 360px on the dashboard, monitors, incidents, AIOps, notifications,
